@@ -1,4 +1,6 @@
 from contextlib import asynccontextmanager
+import os
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -27,3 +29,10 @@ app.add_middleware(
 
 app.mount("/static/heatmaps", StaticFiles(directory=str(settings.HEATMAP_DIR)), name="heatmaps")
 app.include_router(v1_router, prefix=settings.API_V1_PREFIX)
+
+frontend_dist = os.environ.get("FRONTEND_DIST_DIR")
+if frontend_dist:
+    frontend_path = Path(frontend_dist)
+    if not frontend_path.is_dir():
+        raise RuntimeError(f"Frontend build directory does not exist: {frontend_path}")
+    app.mount("/", StaticFiles(directory=str(frontend_path), html=True), name="frontend")

@@ -24,3 +24,13 @@ npm run dev
 ```
 
 Open `http://localhost:5173`. The frontend proxies `/api` requests to the backend on port `8080`.
+
+## Deploy to Render
+
+1. Open the [Render Blueprint deploy page](https://render.com/deploy?repo=https://github.com/trishaa6854-maker/Deep-Fake-Sentinel).
+2. Sign in to Render, connect the GitHub repository, and deploy the `render.yaml` Blueprint.
+3. Wait for the service health check to pass, then open the `onrender.com` URL Render provides.
+
+The free service may sleep when idle, and its local database and stored reports are ephemeral;
+they may be cleared when the service restarts or redeploys. The included detector implementations
+are prototype baselines, not production deepfake models.

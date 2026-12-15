@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 interface RecordSummary {
   id: string
@@ -11,34 +11,53 @@ interface RecordSummary {
 export default function Reports() {
   const [reports, setReports] = useState<RecordSummary[]>([])
   const [error, setError] = useState<string | null>(null)
-  useEffect(() => {
-    fetch('/api/v1/reports')
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`Request failed (${response.status})`)
-        return response.json()
-      })
-      .then((data) => setReports(data.reports))
-      .catch((err) => setError(err.message))
+  const [loading, setLoading] = useState(true)
+
+  const loadReports = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const response = await fetch('/api/v1/reports')
+      if (!response.ok) throw new Error(`Request failed (${response.status})`)
+      const data = await response.json()
+      setReports(data.reports)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not load reports.')
+    } finally {
+      setLoading(false)
+    }
   }, [])
 
+  useEffect(() => { void loadReports() }, [loadReports])
+
   return (
-    <div className="max-w-3xl">
-      <h2 className="text-2xl font-semibold">Reports</h2>
-      {error && <p className="mt-4 text-sm text-red-300">{error}</p>}
-      <div className="mt-6 space-y-3">
+    <div className="max-w-4xl">
+      <div className="page-heading">
+        <div><p className="section-kicker">Analysis archive</p><h2>Generated reports</h2></div>
+        <span className="item-count">{reports.length} report{reports.length === 1 ? '' : 's'}</span>
+      </div>
+      {error && <div className="message-error" role="alert">{error} <button className="text-sm font-semibold underline" onClick={() => void loadReports()}>Try again</button></div>}
+      {loading && <p className="text-sm text-slate-500" role="status">Loading reports…</p>}
+      {!loading && !error && reports.length === 0 && (
+        <div className="empty-state">
+          <span className="report-icon" aria-hidden="true">PDF</span>
+          <h3>No reports yet</h3>
+          <p>Your completed image and video analyses will appear here.</p>
+        </div>
+      )}
+      {!loading && !error && reports.length > 0 && <div className="report-list">
         {reports.map((report) => (
-          <div key={report.id} className="flex items-center justify-between rounded-lg border border-slate-800 p-4">
+          <div key={report.id} className="report-row">
             <div>
-              <p className="font-mono text-sm">{report.id}</p>
-              <p className="mt-1 text-xs text-slate-400">{report.media_type} · {report.status}</p>
+              <span className="report-icon">PDF</span>
+              <div><p className="font-mono text-sm">{report.id.slice(0, 8)}…</p><p className="mt-1 text-xs text-slate-500">{report.media_type} · {report.status}</p></div>
             </div>
-            <a href={`/api/v1/reports/${report.id}/pdf`} className="text-sm text-sky-400 hover:underline" target="_blank" rel="noreferrer">
+            <a href={`/api/v1/reports/${report.id}/pdf`} className="secondary-link" target="_blank" rel="noreferrer">
               Download PDF
             </a>
           </div>
         ))}
-        {!error && reports.length === 0 && <p className="text-sm text-slate-400">No completed reports yet.</p>}
-      </div>
+      </div>}
     </div>
   )
 }

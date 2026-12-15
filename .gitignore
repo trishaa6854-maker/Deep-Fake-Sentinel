@@ -1,0 +1,25 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Database & Runtime Storage
+*.db
+*.sqlite3
+backend/storage/uploads/*
+backend/storage/heatmaps/*
+backend/storage/reports/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/heatmaps/.gitkeep
+!backend/storage/reports/.gitkeep
+
+# Environment Variables & IDE
+.env
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,34 @@
+from pathlib import Path
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    PROJECT_NAME: str = "Sentinel Core (DeepFake Forensics)"
+    VERSION: str = "0.1.0"
+    API_V1_PREFIX: str = "/api/v1"
+
+    # Paths
+    BASE_DIR: Path = Path(__file__).resolve().parent.parent.parent
+    STORAGE_DIR: Path = BASE_DIR / "storage"
+    UPLOAD_DIR: Path = STORAGE_DIR / "uploads"
+    HEATMAP_DIR: Path = STORAGE_DIR / "heatmaps"
+    REPORT_DIR: Path = STORAGE_DIR / "reports"
+
+    # Security Limits
+    MAX_IMAGE_BYTES: int = 15 * 1024 * 1024   # 15 MB
+    MAX_VIDEO_BYTES: int = 100 * 1024 * 1024  # 100 MB
+    MAX_VIDEO_SECONDS: int = 60
+
+    # Database
+    DATABASE_URL: str = f"sqlite+aiosqlite:///{BASE_DIR}/sentinel.db"
+
+    # Forensic Thresholds
+    THRESHOLD_SUSPICIOUS: float = 0.65
+    THRESHOLD_INCONCLUSIVE_LOW: float = 0.35
+
+    class Config:
+        env_file = ".env"
+
+settings = Settings()
+
+for folder in [settings.UPLOAD_DIR, settings.HEATMAP_DIR, settings.REPORT_DIR]:
+    folder.mkdir(parents=True, exist_ok=True)

@@ -4,6 +4,9 @@ import { demoImageUrl } from '../fixtures/demoImage'
 import { demoReport } from '../fixtures/demoReport'
 import { getUploadedFile } from '../lib/uploadStore'
 import type { Verdict } from '../types/report'
+import type { Report } from '../types/report'
+import type { BackendReport } from '../lib/api'
+import { getBackendReport } from '../lib/uploadStore'
 
 const verdictStyle: Record<Verdict, { label: string; box: string }> = {
   no_indicators: {
@@ -29,7 +32,8 @@ async function sha256Hex(file: File): Promise<string> {
 }
 
 export default function Results() {
-  const report = demoReport
+  const backend = getBackendReport() as BackendReport | null
+  const report: Report = backend ? mapBackendReport(backend) : demoReport
   const [uploaded] = useState(() => getUploadedFile())
   const [uploadUrl, setUploadUrl] = useState<string | null>(null)
   const [hash, setHash] = useState<string | null>(null)
@@ -128,4 +132,46 @@ export default function Results() {
       </ul>
     </div>
   )
+}
+
+function mapBackendReport(report: BackendReport): Report {
+  const assessment = report.final_assessment
+  const verdict: Verdict =
+    assessment.includes('No strong') ? 'no_indicators'
+      : assessment.includes('Suspicious') ? 'suspicious'
+        : 'inconclusive'
+
+  return {
+    analysisId: report.analysis_id,
+    source: 'backend',
+    createdAt: report.created_at,
+    media: {
+      fileName: 'Uploaded media',
+      sizeBytes: 0,
+      width: typeof report.metadata.width === 'number' ? report.metadata.width : 0,
+      height: typeof report.metadata.height === 'number' ? report.metadata.height : 0,
+      sha256: report.sha256_hash,
+    },
+    verdict,
+    verdictSummary: report.confidence_note,
+    agreement: report.agreement_summary.toLowerCase().includes('disagree') ? 'disagree' : 'agree',
+    faces: [],
+    heatmapRegions: [],
+    detectors: report.detector_outputs.map((detector, index) => {
+      const finding: Verdict =
+        detector.raw_score >= 0.65 ? 'suspicious'
+          : detector.raw_score >= 0.35 ? 'inconclusive'
+            : 'no_indicators'
+      return {
+        id: `${detector.task}-${index}`,
+        name: detector.task === 'ai_generation' ? 'AI-generation detector' : detector.model_name,
+        task: detector.task === 'ai_generation' ? 'ai_generated' : 'face_manipulation',
+        modelVersion: detector.model_version,
+        score: detector.raw_score,
+        calibrated: false,
+        finding,
+      }
+    }),
+    limitations: report.limitations,
+  }
 }

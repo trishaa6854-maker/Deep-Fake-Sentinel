@@ -91,3 +91,17 @@ def fetch_record(record_id: str) -> dict | None:
         if data["report_json"]:
             data["report_json"] = json.loads(data["report_json"])
         return data
+
+def list_records(limit: int = 50) -> list[dict]:
+    with _get_conn() as conn:
+        rows = conn.execute(
+            "SELECT id, status, media_type, sha256_hash, progress, created_at, report_json "
+            "FROM analysis_records ORDER BY created_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+        records = []
+        for row in rows:
+            data = dict(row)
+            data["report_json"] = json.loads(data["report_json"]) if data["report_json"] else None
+            records.append(data)
+        return records

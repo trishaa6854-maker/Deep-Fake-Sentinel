@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { setUploadedFile } from '../lib/uploadStore'
+import { analyzeImage } from '../lib/api'
+import { setBackendReport } from '../lib/uploadStore'
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_MB = 10
 
@@ -11,6 +13,7 @@ export default function ImageAnalysis() {
   const [error, setError] = useState<string | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [dragging, setDragging] = useState(false)
+  const [analyzing, setAnalyzing] = useState(false)
 
   // Free the preview from memory when it changes or the page closes
   useEffect(() => {
@@ -97,13 +100,24 @@ export default function ImageAnalysis() {
           </p>
           <div className="mt-4 flex gap-3">
             <button
-              onClick={() => {
-                setUploadedFile(file)
-                navigate('/results/demo')
+              onClick={async () => {
+                setAnalyzing(true)
+                setError(null)
+                try {
+                  setUploadedFile(file)
+                  const report = await analyzeImage(file)
+                  setBackendReport(report)
+                  navigate('/results/backend')
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : 'Analysis failed.')
+                } finally {
+                  setAnalyzing(false)
+                }
               }}
+              disabled={analyzing}
               className="rounded bg-sky-600 px-4 py-2 text-sm font-medium hover:bg-sky-500"
             >
-              Analyse image
+              {analyzing ? 'Analyzing...' : 'Analyse image'}
             </button>
             <button
               onClick={clear}

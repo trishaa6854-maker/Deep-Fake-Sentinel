@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 
 from app.core.config import settings
 from app.core.security import validate_and_hash_upload
-from app.database.db import create_record, fetch_record, update_record
+from app.database.db import create_record, fetch_record, list_records, update_record
 from app.detectors.manager import inference_manager
 from app.fusion.engine import fuse_evidence
 from app.processors.media import extract_16_frames, extract_image_metadata
@@ -194,6 +194,10 @@ async def get_job_status(job_id: str):
         error_message=record["error_message"],
         report=ForensicReportSchema(**record["report_json"]) if record["report_json"] else None,
     )
+
+@router.get("/reports")
+async def list_reports():
+    return {"reports": list_records()}
 
 @router.get("/reports/{report_id}", response_model=ForensicReportSchema)
 async def get_report(report_id: str):

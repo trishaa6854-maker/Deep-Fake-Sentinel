@@ -7,3 +7,4 @@ pillow
 numpy
 fpdf2
 aiosqlite
+anthropic

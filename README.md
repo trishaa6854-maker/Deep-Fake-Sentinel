@@ -34,3 +34,15 @@ Open `http://localhost:5173`. The frontend proxies `/api` requests to the backen
 The free service may sleep when idle, and its local database and stored reports are ephemeral;
 they may be cleared when the service restarts or redeploys. The included detector implementations
 are prototype baselines, not production deepfake models.
+
+### Optional Claude report explanations
+
+Create an API key in the [Anthropic Console](https://console.anthropic.com/settings/keys).
+Set `ANTHROPIC_API_KEY` as a secret environment variable in Render (or in `backend/.env`
+for local development, based on `backend/.env.example`) and redeploy/restart the service.
+Claude receives only the report assessment, detector scores, agreement summary, and limitations;
+the original media is not sent. API usage may incur Anthropic charges. Set an appropriate
+spending limit in the Anthropic Console. Claude's explanation is informational and does not
+change the forensic verdict. The service also caps Claude requests at 25 per rolling day per
+running instance; this in-memory cap resets on restart and does not replace the Anthropic spend
+limit.

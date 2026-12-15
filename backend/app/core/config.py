@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     THRESHOLD_SUSPICIOUS: float = 0.65
     THRESHOLD_INCONCLUSIVE_LOW: float = 0.35
 
+    ANTHROPIC_API_KEY: str | None = None
+    ANTHROPIC_MODEL: str = "claude-haiku-5-5"
+
     class Config:
         env_file = ".env"
 

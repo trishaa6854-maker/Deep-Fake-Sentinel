@@ -46,3 +46,7 @@ class JobStatusResponse(BaseModel):
     sha256_hash: str
     error_message: Optional[str] = None
     report: Optional[ForensicReportSchema] = None
+
+class ClaudeExplanationResponse(BaseModel):
+    explanation: str
+    model: str

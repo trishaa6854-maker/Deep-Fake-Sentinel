@@ -29,6 +29,11 @@ export interface JobStatus {
   report?: BackendReport | null
 }
 
+export interface ClaudeExplanation {
+  explanation: string
+  model: string
+}
+
 export async function analyzeImage(file: File): Promise<BackendReport> {
   const form = new FormData()
   form.append('file', file)
@@ -53,6 +58,14 @@ export async function getJob(jobId: string): Promise<JobStatus> {
 
 export async function getModels(): Promise<{ models: Array<{ name: string; version: string; task: string }> }> {
   const response = await fetch('/api/v1/models')
+  if (!response.ok) throw new Error(await errorMessage(response))
+  return response.json()
+}
+
+export async function explainReport(reportId: string): Promise<ClaudeExplanation> {
+  const response = await fetch(`/api/v1/reports/${encodeURIComponent(reportId)}/explanation`, {
+    method: 'POST',
+  })
   if (!response.ok) throw new Error(await errorMessage(response))
   return response.json()
 }

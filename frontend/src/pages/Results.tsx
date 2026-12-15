@@ -7,6 +7,7 @@ import type { Verdict } from '../types/report'
 import type { Report } from '../types/report'
 import type { BackendReport } from '../lib/api'
 import { getBackendReport } from '../lib/uploadStore'
+import { explainReport } from '../lib/api'
 
 const verdictStyle: Record<Verdict, { label: string; box: string }> = {
   no_indicators: {
@@ -37,6 +38,9 @@ export default function Results() {
   const [uploaded] = useState(() => getUploadedFile())
   const [uploadUrl, setUploadUrl] = useState<string | null>(null)
   const [hash, setHash] = useState<string | null>(null)
+  const [explanation, setExplanation] = useState<string | null>(null)
+  const [explanationError, setExplanationError] = useState<string | null>(null)
+  const [explaining, setExplaining] = useState(false)
 
   useEffect(() => {
     if (!uploaded) return
@@ -67,6 +71,47 @@ export default function Results() {
 
       <h2 className="text-2xl font-semibold">Analysis Results</h2>
       <p className="mt-1 font-mono text-sm text-slate-500">ID: {report.analysisId}</p>
+
+      {report.source === 'backend' && (
+        <section className="mt-6 rounded-lg border border-slate-800 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-medium">Understand these results</h3>
+              <p className="mt-1 text-sm text-slate-400">
+                Claude explains the existing findings; it does not change the verdict or scores.
+              </p>
+            </div>
+            <button
+              onClick={async () => {
+                setExplaining(true)
+                setExplanationError(null)
+                try {
+                  const result = await explainReport(report.analysisId)
+                  setExplanation(result.explanation)
+                } catch (err) {
+                  setExplanationError(err instanceof Error ? err.message : 'Could not get an explanation.')
+                } finally {
+                  setExplaining(false)
+                }
+              }}
+              disabled={explaining}
+              className="rounded bg-violet-700 px-4 py-2 text-sm font-medium hover:bg-violet-600 disabled:opacity-50"
+            >
+              {explaining ? 'Generating...' : 'Explain with Claude'}
+            </button>
+          </div>
+          {explanationError && (
+            <p className="mt-4 rounded border border-amber-900 bg-amber-950 p-3 text-sm text-amber-300">
+              {explanationError}
+            </p>
+          )}
+          {explanation && (
+            <div className="mt-4 whitespace-pre-wrap border-t border-slate-800 pt-4 text-sm leading-6 text-slate-300">
+              {explanation}
+            </div>
+          )}
+        </section>
+      )}
 
       <div className={`mt-6 rounded-lg border p-5 ${verdictStyle[report.verdict].box}`}>
         <p className="text-lg font-semibold">{verdictStyle[report.verdict].label}</p>

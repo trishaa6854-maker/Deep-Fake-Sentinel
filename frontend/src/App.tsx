@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/layout'
-import PagePlaceholder from './pages/PagePlaceholder'
 import ImageAnalysis from './pages/ImageAnalysis'
 import Results from './pages/Results'
 import VideoAnalysis from './pages/VideoAnalysis'
@@ -20,7 +19,6 @@ export default function App() {
           <Route path="/video" element={<VideoAnalysis />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/models" element={<Models />} />
-          <Route path="/about" element={<PagePlaceholder title="Methodology" />} />
         </Route>
       </Routes>
     </BrowserRouter>

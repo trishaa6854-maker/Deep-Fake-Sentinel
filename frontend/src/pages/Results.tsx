@@ -8,18 +8,21 @@ import type { Report } from '../types/report'
 import type { BackendReport } from '../lib/api'
 import { getBackendReport } from '../lib/uploadStore'
 
-const verdictStyle: Record<Verdict, { label: string; box: string }> = {
+const verdictStyle: Record<Verdict, { label: string; box: string; spectrumPosition: string }> = {
   no_indicators: {
     label: 'No strong manipulation indicators detected',
     box: 'result-verdict-positive',
+    spectrumPosition: 'low',
   },
   suspicious: {
     label: 'Suspicious manipulation indicators detected',
     box: 'result-verdict-warning',
+    spectrumPosition: 'high',
   },
   inconclusive: {
     label: 'Inconclusive: insufficient or conflicting evidence',
     box: 'result-verdict-neutral',
+    spectrumPosition: 'middle',
   },
 }
 
@@ -71,6 +74,21 @@ export default function Results() {
       <div className={`mt-6 rounded-lg border p-5 ${verdictStyle[report.verdict].box}`}>
         <p className="text-lg font-semibold">{verdictStyle[report.verdict].label}</p>
         <p className="mt-1 text-sm opacity-90">{report.verdictSummary}</p>
+        <div className="risk-spectrum-section">
+          <p className="risk-spectrum-title">Assessment spectrum</p>
+          <div
+            className="risk-spectrum"
+            role="img"
+            aria-label={`Categorical assessment: ${verdictStyle[report.verdict].label}. This is not a probability.`}
+          >
+            <span className={`risk-spectrum-marker risk-spectrum-marker-${verdictStyle[report.verdict].spectrumPosition}`} />
+          </div>
+          <div className="risk-spectrum-labels" aria-hidden="true">
+            <span>No strong indicators</span>
+            <span>Elevated indicators</span>
+          </div>
+          <p className="risk-spectrum-note">Categorical assessment only; model scores are not calibrated probabilities.</p>
+        </div>
       </div>
 
       <h3 className="mt-8 text-lg font-semibold">Visual evidence</h3>

@@ -36,7 +36,7 @@ export default function HeatmapViewer({ imageUrl, faces, heatRegions, isDemo }: 
           faces.map((f, i) => (
             <div
               key={f.id}
-              className="pointer-events-none absolute border-2 border-sky-400"
+              className="pointer-events-none absolute border-2 border-emerald-400"
               style={{
                 left: `${f.x * 100}%`,
                 top: `${f.y * 100}%`,
@@ -44,7 +44,7 @@ export default function HeatmapViewer({ imageUrl, faces, heatRegions, isDemo }: 
                 height: `${f.height * 100}%`,
               }}
             >
-              <span className="absolute -top-5 left-0 bg-sky-400 px-1 text-xs text-slate-950">
+              <span className="absolute -top-5 left-0 bg-emerald-400 px-1 text-xs text-slate-950">
                 Face {i + 1}
               </span>
             </div>

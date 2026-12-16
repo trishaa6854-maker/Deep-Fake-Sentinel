@@ -19,8 +19,11 @@ export default function Dashboard() {
           <span className="welcome-label"><i /> MEDIA INTEGRITY WORKSPACE</span>
           <h2>See beyond<br />the surface.</h2>
           <p>Check images and videos for signs of manipulation. Review detector findings, inspect visual evidence, and keep a traceable report.</p>
+          <Link to="/image" className="welcome-primary-link">
+            Analyze an image <span aria-hidden="true">→</span>
+          </Link>
           <button className="hero-guide-button" onClick={() => setShowGuide((shown) => !shown)} aria-expanded={showGuide} aria-controls="analysis-guide">
-            {showGuide ? 'Close the quick guide' : 'How analysis works'} <span aria-hidden="true">{showGuide ? '−' : '↗'}</span>
+            {showGuide ? 'Close the quick guide' : 'Need a hand? View the quick guide'} <span aria-hidden="true">{showGuide ? '−' : '↗'}</span>
           </button>
         </div>
         <div className="welcome-art" aria-hidden="true">
@@ -34,15 +37,15 @@ export default function Dashboard() {
       </section>
 
       {showGuide && <section className="guide-panel" id="analysis-guide">
-        <div className="guide-step"><span>01</span><div><strong>Choose media</strong><p>Select an image or video to upload.</p></div></div>
+        <div className="guide-step"><span>01</span><div><strong>Choose media</strong><p>Select the format you want to inspect.</p><div className="guide-links"><Link to="/image">Choose an image <span aria-hidden="true">→</span></Link><Link to="/video">Choose a video <span aria-hidden="true">→</span></Link></div></div></div>
         <div className="guide-step"><span>02</span><div><strong>Review findings</strong><p>Compare detector outputs and visual evidence.</p></div></div>
         <div className="guide-step"><span>03</span><div><strong>Save the report</strong><p>Keep a traceable record of the analysis.</p></div></div>
       </section>}
 
       <section className="start-section">
         <div className="section-heading">
-          <div><p className="section-kicker">New analysis</p><h2>Choose your media</h2></div>
-          <span className="item-count">Select a format to get started</span>
+          <div><p className="section-kicker">Start here</p><h2>What would you like to check?</h2></div>
+          <span className="item-count">Choose a format to begin</span>
         </div>
         <div className="analysis-grid">
           <Link to="/image" className="analysis-card analysis-card-blue home-action-card">

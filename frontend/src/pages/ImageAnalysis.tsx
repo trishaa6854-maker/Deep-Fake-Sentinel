@@ -46,14 +46,16 @@ export default function ImageAnalysis() {
   }
 
   return (
-    <div className="max-w-3xl">
-      <h2 className="text-2xl font-semibold">Image Analysis</h2>
-      <p className="mt-1 text-slate-400">
+    <div className="image-analysis-page max-w-4xl">
+      <div className="page-heading">
+        <div><p className="section-kicker">Image forensics</p><h2>Upload source media</h2></div>
+        <Link to="/results/demo" className="secondary-link" aria-label="View sample report (demo data)">
+          View sample report <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+      <p className="analysis-intro">
         Upload an image to check it for AI-generation or manipulation indicators.
       </p>
-      <Link to="/results/demo" className="mt-3 inline-block text-sm text-sky-400 hover:underline">
-  View sample report (demo data)
-</Link>
 
       {!file && (
         <label
@@ -67,12 +69,17 @@ export default function ImageAnalysis() {
             setDragging(false)
             handleFile(e.dataTransfer.files[0])
           }}
-          className={`mt-6 flex h-56 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed text-slate-400 ${
-            dragging ? 'border-sky-500 bg-slate-900' : 'border-slate-700'
-          }`}
+          className={`upload-zone image-upload ${dragging ? 'upload-zone-active' : ''}`}
         >
-          <span className="text-lg">Drag and drop an image here</span>
-          <span className="mt-1 text-sm">or click to browse (JPG, PNG, WebP, max {MAX_MB} MB)</span>
+          <div className="upload-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <circle cx="8.5" cy="9" r="1.5" />
+              <path d="m21 15-5-5L5 20" />
+            </svg>
+          </div>
+          <strong>{dragging ? 'Release to add image' : 'Drop an image here or browse'}</strong>
+          <span>JPG, PNG or WebP · max {MAX_MB} MB</span>
           <input
             type="file"
             accept=".jpg,.jpeg,.png,.webp"
@@ -89,16 +96,16 @@ export default function ImageAnalysis() {
       )}
 
       {file && previewUrl && (
-        <div className="mt-6">
+        <div className="image-preview-flow">
           <img
             src={previewUrl}
             alt="Selected upload preview"
-            className="max-h-96 rounded-lg border border-slate-800"
+            className="image-preview"
           />
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="image-file-summary">
             {file.name} · {(file.size / 1024).toFixed(0)} KB
           </p>
-          <div className="mt-4 flex gap-3">
+          <div className="action-row">
             <button
               onClick={async () => {
                 setAnalyzing(true)
@@ -115,13 +122,13 @@ export default function ImageAnalysis() {
                 }
               }}
               disabled={analyzing}
-              className="rounded bg-sky-600 px-4 py-2 text-sm font-medium hover:bg-sky-500"
+              className="primary-button"
             >
-              {analyzing ? 'Analyzing...' : 'Analyse image'}
+              {analyzing ? 'Analyzing...' : 'Analyze image'}
             </button>
             <button
               onClick={clear}
-              className="rounded border border-slate-700 px-4 py-2 text-sm hover:bg-slate-900"
+              className="secondary-button"
             >
               Choose another
             </button>

@@ -1,0 +1,48 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    background: #141814 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .pdf-preview,
+  .pdf-preview * {
+    visibility: visible !important;
+  }
+
+  .pdf-preview {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 210mm !important;
+    max-width: none !important;
+    min-height: 297mm;
+    margin: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #141814 !important;
+    zoom: 1 !important;
+  }
+
+  .pdf-document {
+    min-height: 297mm;
+    padding: 16mm 18mm !important;
+  }
+
+  .pdf-preview > div:last-child {
+    display: none !important;
+  }
+}

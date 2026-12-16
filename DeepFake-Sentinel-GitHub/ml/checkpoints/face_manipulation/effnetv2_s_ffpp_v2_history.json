@@ -1,0 +1,122 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.5892,
+    "val": {
+      "loss": 0.3303,
+      "accuracy": 0.8737,
+      "precision": 0.8572,
+      "recall": 0.8855,
+      "f1": 0.8711,
+      "roc_auc": 0.9506
+    }
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.1572,
+    "val": {
+      "loss": 0.3188,
+      "accuracy": 0.8885,
+      "precision": 0.8464,
+      "recall": 0.9391,
+      "f1": 0.8903,
+      "roc_auc": 0.9666
+    }
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.1126,
+    "val": {
+      "loss": 0.4246,
+      "accuracy": 0.8658,
+      "precision": 0.8161,
+      "recall": 0.9313,
+      "f1": 0.8699,
+      "roc_auc": 0.9557
+    }
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.0864,
+    "val": {
+      "loss": 0.4693,
+      "accuracy": 0.8587,
+      "precision": 0.7982,
+      "recall": 0.9459,
+      "f1": 0.8658,
+      "roc_auc": 0.9502
+    }
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.0624,
+    "val": {
+      "loss": 0.38,
+      "accuracy": 0.8848,
+      "precision": 0.8635,
+      "recall": 0.9038,
+      "f1": 0.8832,
+      "roc_auc": 0.956
+    }
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.0469,
+    "val": {
+      "loss": 0.3724,
+      "accuracy": 0.9033,
+      "precision": 0.89,
+      "recall": 0.912,
+      "f1": 0.9009,
+      "roc_auc": 0.9643
+    }
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.0299,
+    "val": {
+      "loss": 0.3557,
+      "accuracy": 0.9082,
+      "precision": 0.8908,
+      "recall": 0.9226,
+      "f1": 0.9064,
+      "roc_auc": 0.9672
+    }
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.0165,
+    "val": {
+      "loss": 0.42,
+      "accuracy": 0.9201,
+      "precision": 0.9159,
+      "recall": 0.9185,
+      "f1": 0.9172,
+      "roc_auc": 0.9696
+    }
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.0123,
+    "val": {
+      "loss": 0.4238,
+      "accuracy": 0.9113,
+      "precision": 0.8949,
+      "recall": 0.9244,
+      "f1": 0.9094,
+      "roc_auc": 0.9674
+    }
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.0071,
+    "val": {
+      "loss": 0.4628,
+      "accuracy": 0.9146,
+      "precision": 0.8977,
+      "recall": 0.9285,
+      "f1": 0.9129,
+      "roc_auc": 0.9654
+    }
+  }
+]

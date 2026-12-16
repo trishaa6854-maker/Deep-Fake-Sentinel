@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+pillow
+numpy
+opencv-python-headless
+timm
+mediapipe
+fpdf2
+aiosqlite
+anthropic
